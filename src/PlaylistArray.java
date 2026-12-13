@@ -64,16 +64,25 @@ public class PlaylistArray {
 
         System.out.print("Masukkan judul lagu : ");
         String judul = input.nextLine().trim();
-        System.out.print("Masukkan artis : ");
-        String artis = input.nextLine().trim();
-        System.out.print("Masukkan durasi (menit): ");
-        String teksDurasi = input.nextLine().trim().replace(',', '.'); // replace ini supaya bisa menerima koma (,) atau titik (.)
-
         // Validasi input
         if (judul.isEmpty() || artis.isEmpty()) {
             System.out.println("Judul dan artis tidak boleh kosong. Lagu tidak ditambahkan.");
             return;
         }
+        // Cek judul ganda: tolak kalau judul sudah ada (tidak peduli huruf besar/kecil)
+        if (cariIndex(judul) != -1) {
+            System.out.println("Lagu \"" + judul + "\" sudah ada di playlist. Lagu tidak ditambahkan.");
+            return;
+        }
+        System.out.print("Masukkan artis : ");
+        String artis = input.nextLine().trim();
+        if (artis.isEmpty()) {
+            System.out.println("Artis tidak boleh kosong. Lagu tidak ditambahkan.");
+            return;
+        }
+        System.out.print("Masukkan durasi (menit): ");
+        String teksDurasi = input.nextLine().trim().replace(',', '.'); // replace ini supaya bisa menerima koma (,) atau titik (.)
+
         double durasi;
         try {
             durasi = Double.parseDouble(teksDurasi);
@@ -86,11 +95,6 @@ public class PlaylistArray {
             return;
         }
         
-        // Cek judul ganda: tolak kalau judul sudah ada (tidak peduli huruf besar/kecil)
-        if (cariIndex(judul) != -1) {
-            System.out.println("Lagu \"" + judul + "\" sudah ada di playlist. Lagu tidak ditambahkan.");
-            return;
-        }
 
         playlist[jumlah] = new Lagu(judul, artis, durasi); // simpan di array atau slot kosong pertama
         jumlah++;                                          // jumlah lagu bertambah
