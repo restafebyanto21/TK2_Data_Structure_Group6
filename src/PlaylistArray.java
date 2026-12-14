@@ -65,8 +65,8 @@ public class PlaylistArray {
         System.out.print("Masukkan judul lagu : ");
         String judul = input.nextLine().trim();
         // Validasi input
-        if (judul.isEmpty() || artis.isEmpty()) {
-            System.out.println("Judul dan artis tidak boleh kosong. Lagu tidak ditambahkan.");
+        if (judul.isEmpty()) {
+            System.out.println("Judul tidak boleh kosong. Lagu tidak ditambahkan.");
             return;
         }
         // Cek judul ganda: tolak kalau judul sudah ada (tidak peduli huruf besar/kecil)
